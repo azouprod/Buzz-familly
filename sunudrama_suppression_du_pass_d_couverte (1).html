@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFRIKDRAMA | Le Meilleur des Séries Dramatiques Africaines & Sénégalaises</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#0a0b0e',
+                        charcoal: '#101218',
+                        cardbg: '#14161d',
+                        emeraldacc: '#10b981',
+                        terracotta: '#b45309',
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#f59e0b',
+                            600: '#D97706',
+                        },
+                        crimson: {
+                            600: '#DC2626',
+                            700: '#991B1B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Personnalisation de la barre de défilement */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0b0e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222632;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        /* Masquer la scrollbar sur les carrousels tout en gardant le défilement */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Effets cinématographiques */
+        .hero-gradient {
+            background: linear-gradient(90deg, #0a0b0e 0%, rgba(10, 11, 14, 0.9) 48%, rgba(10, 11, 14, 0.24) 100%),
+                        linear-gradient(0deg, #0a0b0e 0%, rgba(10, 11, 14, 0) 44%);
+        }
+        .poster-card {
+            transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s ease, border-color 0.3s ease;
+        }
+        .poster-card:hover {
+            transform: translateY(-6px) scale(1.025);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.85), 0 0 20px rgba(245, 158, 11, 0.22);
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        .animate-glow {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-gold-500 selection:text-black overflow-x-hidden">
+
+    <!-- NOTIFICATION TOAST (Remplace alert) -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- EN-TÊTE (NAVBAR FIXE) -->
+    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-gradient-to-b from-black/95 via-black/75 to-transparent backdrop-blur-sm border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo & Menu Principal -->
+                <div class="flex items-center gap-8">
+                    <a href="#accueil" class="flex items-center gap-2.5 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 via-gold-500 to-emeraldacc flex items-center justify-center shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-play text-black text-base ml-0.5"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-serif text-xl sm:text-2xl font-extrabold tracking-wider bg-gradient-to-r from-white via-gold-400 to-gold-500 bg-clip-text text-transparent leading-none">
+                                SUNUDRAMA
+                            </span>
+                            <span class="text-[10px] uppercase tracking-[0.22em] text-emeraldacc font-semibold mt-0.5 hidden sm:block">Sénégal & Terroir</span>
+                        </div>
+                    </a>
+
+                    <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+                        <a href="#accueil" class="text-white hover:text-gold-400 transition-colors">Accueil</a>
+                        <a href="#series" class="text-zinc-300 hover:text-gold-400 transition-colors">Catalogue</a>
+                        <a href="#nouveautes" class="text-zinc-300 hover:text-gold-400 transition-colors flex items-center gap-1.5">
+                            Nouveautés
+                            <span class="w-2 h-2 rounded-full bg-crimson-600 animate-ping"></span>
+                        </a>
+                        <button onclick="scrollToMyList()" class="text-zinc-300 hover:text-gold-400 transition-colors flex items-center gap-1.5">
+                            Ma Liste
+                            <span id="nav-list-count" class="bg-gold-500/20 text-gold-400 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                        </button>
+                        <button onclick="openPlansModal()" class="text-zinc-300 hover:text-gold-400 transition-colors">Offres</button>
+                    </nav>
+                </div>
+
+                <!-- Recherche & Profil -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- Barre de recherche interactive -->
+                    <div class="relative">
+                        <div class="flex items-center bg-cardbg/95 border border-zinc-700/80 focus-within:border-gold-500 rounded-full px-3.5 py-1.5 transition-all w-40 sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass text-zinc-400 text-sm mr-2"></i>
+                            <input 
+                                type="text" 
+                                id="search-input" 
+                                placeholder="Titre, Tamba, Dakar..." 
+                                class="bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none w-full"
+                                oninput="handleSearch(this.value)"
+                            >
+                            <button id="clear-search" onclick="clearSearch()" class="hidden text-zinc-400 hover:text-white ml-1">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Résultats de recherche en temps réel -->
+                        <div id="search-results-dropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-cardbg border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden z-50">
+                            <div class="p-3 border-b border-zinc-800 flex justify-between items-center text-xs text-zinc-400">
+                                <span>Résultats instantanés</span>
+                                <span id="search-count">0 œuvre</span>
+                            </div>
+                            <div id="search-results-list" class="max-h-80 overflow-y-auto divide-y divide-zinc-800/60"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bouton Profil / Connexion -->
+                    <button onclick="openAuthModal()" id="profile-btn" class="flex items-center gap-2 bg-cardbg hover:bg-zinc-800 border border-zinc-700/80 px-3.5 py-2 rounded-full text-sm font-medium transition-all">
+                        <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-gold-500 to-emeraldacc flex items-center justify-center text-xs font-bold text-black">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <span id="profile-btn-text" class="hidden sm:inline">Connexion</span>
+                    </button>
+
+                    <!-- Menu Mobile Bouton -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-zinc-300 hover:text-white">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cardbg border-b border-zinc-800 px-6 py-4 space-y-3">
+            <a href="#accueil" onclick="toggleMobileMenu()" class="block text-white font-medium py-1">Accueil</a>
+            <a href="#series" onclick="toggleMobileMenu()" class="block text-zinc-300 py-1">Catalogue</a>
+            <a href="#nouveautes" onclick="toggleMobileMenu()" class="block text-zinc-300 py-1">Nouveautés</a>
+            <button onclick="scrollToMyList(); toggleMobileMenu();" class="block text-zinc-300 py-1">Ma Liste</button>
+            <button onclick="openPlansModal(); toggleMobileMenu();" class="block text-gold-400 font-semibold py-1">Offres Wave / Orange Money</button>
+        </div>
+    </header>
+
+    <!-- BANNIÈRE HÉROÏQUE (HERO BANNER) : LE PRIX DU RETOUR -->
+    <!-- BANNIÈRE HÉROÏQUE (HERO BANNER) : DYNAMIQUE SELON LA SÉRIE MISE EN AVANT -->
+    <section id="accueil" class="relative min-h-[88vh] flex items-center pt-20 overflow-hidden">
+        <!-- Arrière-plan artistique SVG / Dégradé cinématographique sénégalais -->
+        <div class="absolute inset-0 z-0">
+            <svg class="w-full h-full object-cover" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0a0b0e"/>
+                        <stop offset="45%" stop-color="#1f1410"/>
+                        <stop offset="82%" stop-color="#92400e"/>
+                        <stop offset="100%" stop-color="#f59e0b"/>
+                    </linearGradient>
+                    <radialGradient id="sunGlow" cx="76%" cy="38%" r="45%">
+                        <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.65"/>
+                        <stop offset="48%" stop-color="#10b981" stop-opacity="0.14"/>
+                        <stop offset="100%" stop-color="#0a0b0e" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <rect width="1440" height="800" fill="url(#skyGrad)"/>
+                <circle cx="1090" cy="300" r="340" fill="url(#sunGlow)"/>
+                <!-- Horizons des savanes et du fleuve -->
+                <path d="M0,565 Q360,515 720,570 T1440,545 L1440,800 L0,800 Z" fill="#11131a" opacity="0.88"/>
+                <path d="M0,625 Q480,665 960,615 T1440,645 L1440,800 L0,800 Z" fill="#0a0b0e"/>
+                <!-- Silhouette Baobab majestueux à droite -->
+                <g transform="translate(1030, 285)" fill="#0a0b0e" opacity="0.92">
+                    <path d="M85,280 C80,210 70,170 50,140 C20,120 -10,115 -25,100 C-5,95 25,105 55,120 C45,85 35,60 15,40 C40,45 60,75 75,105 C85,65 95,35 115,20 C110,50 100,80 95,110 C125,90 155,80 180,85 C155,100 125,115 105,135 C115,180 120,230 130,280 Z"/>
+                </g>
+            </svg>
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+
+        <!-- Contenu Héroïque -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12">
+            <div class="max-w-2xl space-y-6">
+                <!-- Badges exigés : HD, Série Originale, VF / Wolof -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span id="hero-badge" class="px-3 py-1 rounded-full bg-gold-500 text-black text-xs font-extrabold uppercase tracking-wider shadow-lg shadow-gold-500/25 flex items-center gap-1.5">
+                        <i class="fa-solid fa-film"></i> Série Originale
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-emeraldacc/15 border border-emeraldacc/40 text-emeraldacc text-xs font-bold">
+                        HD 1080p
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-cardbg/90 border border-zinc-700 text-zinc-200 text-xs font-semibold">
+                        VF / Wolof
+                    </span>
+                    <span id="hero-meta" class="text-zinc-400 text-xs font-medium">2026 • 12 Épisodes • 46 min/ép.</span>
+                </div>
+
+                <!-- Titre de la série phare -->
+                <h1 id="hero-title" class="font-serif text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">
+                    LE PRIX <br>
+                    <span class="bg-gradient-to-r from-gold-400 via-amber-300 to-emeraldacc bg-clip-text text-transparent">
+                        DU RETOUR
+                    </span>
+                </h1>
+
+                <!-- Synopsis -->
+                <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-xl">
+                    Après des années d’absence entre ambitions urbaines et réalités familiales, Birane rentre au Sénégal pour reprendre l’affaire familiale menacée. Entre secrets enfouis, solidarité et choix moraux, chaque décision a un prix.
+                </p>
+
+                <!-- Métadonnées rapides -->
+                <div class="flex flex-wrap items-center gap-6 text-sm text-zinc-300 pt-1">
+                    <div class="flex items-center gap-1.5 text-gold-400 font-bold">
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.9/5</span>
+                        <span class="text-zinc-500 font-normal">(18.4k vues)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 bg-cardbg border border-zinc-800 rounded text-xs text-zinc-300">Wolof</span>
+                        <span class="px-2 py-0.5 bg-cardbg border border-zinc-800 rounded text-xs text-zinc-300">Français</span>
+                        <span class="px-2 py-0.5 bg-cardbg border border-zinc-800 rounded text-xs text-zinc-300">Pulaar</span>
+                    </div>
+                    <span class="text-xs text-emeraldacc font-semibold">Sénégal • Drame Social & Terroir</span>
+                </div>
+
+                <!-- Boutons d'action -->
+                <div class="flex flex-wrap items-center gap-4 pt-3">
+                    <button onclick="openPlayer('le-prix-du-retour', 1)" class="px-7 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-black font-bold text-sm sm:text-base flex items-center gap-3 shadow-xl shadow-gold-500/25 transform hover:-translate-y-0.5 transition-all">
+                        <i class="fa-solid fa-play text-base"></i>
+                        <span>Lecture Épisode 1</span>
+                    </button>
+
+                    <button onclick="toggleFavorite('le-prix-du-retour')" id="hero-fav-btn" class="px-6 py-4 rounded-xl bg-cardbg/95 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold text-sm sm:text-base flex items-center gap-2.5 transition-all">
+                        <i class="fa-solid fa-plus text-gold-400"></i>
+                        <span>+ Ma Liste</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENEUR PRINCIPAL DES CATÉGORIES & FILTRES -->
+    <main id="series" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 pb-20 -mt-4">
+
+        <!-- BARRE DE FILTRES PAR CATÉGORIE -->
+        <div class="bg-cardbg/90 border border-zinc-800/90 rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-4 backdrop-blur-sm">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-zinc-400 px-1">
+                <i class="fa-solid fa-sliders text-gold-400"></i>
+                <span>Explorer par thème :</span>
+            </div>
+            <div id="category-filters" class="flex flex-wrap items-center gap-2">
+                <button data-cat="Tout" onclick="setCategoryFilter('Tout')" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-black transition-all">
+                    Tout
+                </button>
+                <button data-cat="Drame Social" onclick="setCategoryFilter('Drame Social')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian text-zinc-300 hover:text-white border border-zinc-800 transition-all">
+                    Drame Social
+                </button>
+                <button data-cat="Terroir & Famille" onclick="setCategoryFilter('Terroir & Famille')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian text-zinc-300 hover:text-white border border-zinc-800 transition-all">
+                    Terroir & Famille
+                </button>
+                <button data-cat="Jeunesse & Rêves" onclick="setCategoryFilter('Jeunesse & Rêves')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian text-zinc-300 hover:text-white border border-zinc-800 transition-all">
+                    Jeunesse & Rêves
+                </button>
+                <button data-cat="Exclusifs" onclick="setCategoryFilter('Exclusifs')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian text-zinc-300 hover:text-white border border-zinc-800 transition-all">
+                    Exclusifs
+                </button>
+            </div>
+        </div>
+
+        <!-- RÉSULTAT FILTRÉ (Affiché lorsqu'une catégorie autre que "Tout" est sélectionnée) -->
+        <section id="filtered-catalog-section" class="hidden scroll-mt-24 bg-cardbg/70 border border-zinc-800 rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-1.5 h-7 bg-emeraldacc rounded-full"></div>
+                    <div>
+                        <h2 id="filtered-title" class="text-xl sm:text-2xl font-bold text-white">Sélection</h2>
+                        <p id="filtered-subtitle" class="text-xs sm:text-sm text-zinc-400">Œuvres disponibles dans cette catégorie</p>
+                    </div>
+                </div>
+                <button onclick="setCategoryFilter('Tout')" class="text-xs font-semibold text-gold-400 hover:underline">
+                    Voir toutes les catégories
+                </button>
+            </div>
+            <div id="filtered-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5"></div>
+        </section>
+
+        <!-- SECTION MA LISTE (Affichée dynamiquement si l'utilisateur a des favoris) -->
+        <section id="my-list-section" class="hidden scroll-mt-24 bg-cardbg/85 border border-gold-500/25 rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-1.5 h-7 bg-gold-500 rounded-full"></div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Ma Liste</h2>
+                    <span id="mylist-badge" class="px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold">0</span>
+                </div>
+                <button onclick="clearMyList()" class="text-xs text-zinc-400 hover:text-crimson-500 transition-colors">
+                    Tout effacer
+                </button>
+            </div>
+            <div id="my-list-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+                <!-- Cartes injectées via JS -->
+            </div>
+        </section>
+
+        <!-- CATÉGORIE 1 : TENDANCES SUR SUNUDRAMA -->
+        <section class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-1.5 h-7 bg-gradient-to-b from-gold-400 to-crimson-600 rounded-full"></div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Tendances au Sénégal</h2>
+                        <p class="text-xs sm:text-sm text-zinc-400">Les séries et courts-métrages les plus suivis cette semaine</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="scrollRow('row-tendances', -1)" class="w-9 h-9 rounded-full bg-cardbg border border-zinc-800 hover:border-gold-500 flex items-center justify-center text-zinc-300 hover:text-gold-400 transition">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <button onclick="scrollRow('row-tendances', 1)" class="w-9 h-9 rounded-full bg-cardbg border border-zinc-800 hover:border-gold-500 flex items-center justify-center text-zinc-300 hover:text-gold-400 transition">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="row-tendances" class="flex gap-5 overflow-x-auto no-scrollbar pb-4 scroll-smooth">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- CATÉGORIE 2 : TERROIR, FAMILLE & DRAME SOCIAL -->
+        <section class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-1.5 h-7 bg-emeraldacc rounded-full"></div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Terroir, Famille & Drame Social</h2>
+                        <p class="text-xs sm:text-sm text-zinc-400">De Dakar à Saint-Louis et Tambacounda, des récits proches de chez nous</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="scrollRow('row-terroir', -1)" class="w-9 h-9 rounded-full bg-cardbg border border-zinc-800 hover:border-gold-500 flex items-center justify-center text-zinc-300 hover:text-gold-400 transition">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <button onclick="scrollRow('row-terroir', 1)" class="w-9 h-9 rounded-full bg-cardbg border border-zinc-800 hover:border-gold-500 flex items-center justify-center text-zinc-300 hover:text-gold-400 transition">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="row-terroir" class="flex gap-5 overflow-x-auto no-scrollbar pb-4 scroll-smooth">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- CATÉGORIE 3 : NOUVEAUX ÉPISODES & COURTS-MÉTRAGES -->
+        <section id="nouveautes" class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-1.5 h-7 bg-crimson-600 rounded-full"></div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
+                            Nouveautés & Épisodes Frais
+                            <span class="text-xs font-bold uppercase px-2.5 py-0.5 rounded bg-crimson-600/20 text-crimson-500 border border-crimson-600/30">Inédit</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-zinc-400">Nouveaux épisodes, créations originales et courts-métrages d'auteur</p>
+                    </div>
+                </div>
+            </div>
+            <div id="grid-nouveautes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- SECTION PLANS D'ABONNEMENT ADAPTÉS AU SÉNÉGAL -->
+        <section id="abonnement" class="scroll-mt-24 pt-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="text-emeraldacc text-xs font-bold uppercase tracking-widest">Offres Pensées pour le Sénégal</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Passez au streaming sans limite</h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    Réglez en quelques secondes avec <strong class="text-sky-400">Wave</strong> ou <strong class="text-orange-400">Orange Money</strong>. Sans engagement, résiliable à tout moment.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                <!-- Plan 2 : Pass Ciné (2 000 FCFA / mois) -->
+                <div class="relative bg-gradient-to-b from-cardbg to-charcoal border-2 border-gold-500 rounded-3xl p-7 flex flex-col justify-between shadow-2xl shadow-gold-500/10 transform md:-translate-y-2">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-gold-500 to-amber-600 text-black text-xs font-extrabold uppercase tracking-wider shadow-lg">
+                        Favori des Cinéphiles
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-4 mt-1">
+                            <span class="text-lg font-bold text-white">Pass Ciné</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 text-[11px] font-bold">Wave</span>
+                                <span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 text-[11px] font-bold">OM</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-gold-400">2 000 FCFA</span>
+                            <span class="text-zinc-400 text-sm"> / mois</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-zinc-200 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Accès illimité aux séries & fictions SUNUDRAMA</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Qualité Full HD 1080p + option Data Saver</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Zéro publicité & épisodes en avant-première</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Paiement instantané Wave & Orange Money</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPlan('Pass Ciné', '2 000 FCFA')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-black font-bold text-sm shadow-lg shadow-gold-500/20 transition-all">
+                        Activer le Pass Ciné (2 000 FCFA)
+                    </button>
+                </div>
+
+                <!-- Plan 3 : Pass Famille VIP (3 500 FCFA / mois) -->
+                <div class="bg-cardbg border border-zinc-800 rounded-3xl p-7 flex flex-col justify-between hover:border-emeraldacc/50 transition-all">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-lg font-bold text-white">Pass Famille VIP</span>
+                            <span class="px-3 py-1 rounded-full bg-emeraldacc/15 text-emeraldacc text-xs font-bold">4 Écrans</span>
+                        </div>
+                        <div class="mb-6">
+                            <span class="text-3xl font-extrabold text-white">3 500 FCFA</span>
+                            <span class="text-zinc-500 text-sm"> / mois</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-zinc-300 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emeraldacc"></i> 4 profils & écrans simultanés pour toute la famille</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emeraldacc"></i> Ultra HD 1080p/4K & avant-premières exclusives</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emeraldacc"></i> Coulisses, interviews réalisateurs & bonus</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emeraldacc"></i> Wave, Orange Money & carte bancaire</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPlan('Pass Famille VIP', '3 500 FCFA')" class="w-full py-3.5 rounded-xl bg-zinc-800 hover:bg-emeraldacc hover:text-black text-white font-semibold text-sm transition-colors">
+                        Choisir Famille VIP (3 500 FCFA)
+                    </button>
+                </div>
+
+                <!-- Carte complémentaire : Accès Épisodes Pilotes & Data Saver -->
+                <div class="bg-cardbg border border-zinc-800 rounded-3xl p-7 flex flex-col justify-between hover:border-gold-500/40 transition-all">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-lg font-bold text-white">Épisodes Pilotes</span>
+                            <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-bold">Aperçu</span>
+                        </div>
+                        <div class="mb-6">
+                            <span class="text-3xl font-extrabold text-white">Aperçu</span>
+                            <span class="text-zinc-500 text-sm"> / sélection</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-zinc-300 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Aperçu des premiers épisodes de nos séries</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Mode 480p Data Saver & HD 1080p</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Français, Wolof & Pulaar disponibles</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Activation immédiate avec Pass Ciné ou VIP</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPlan('Pass Ciné', '2 000 FCFA')" class="w-full py-3.5 rounded-xl bg-zinc-800 hover:bg-gold-500 hover:text-black text-white font-semibold text-sm transition-colors">
+                        Passer au Pass Ciné (2 000 FCFA)
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIED DE PAGE (FOOTER) -->
+    <footer id="studio-footer" class="bg-charcoal border-t border-zinc-800/80 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-zinc-800">
+                <!-- Colonne 1 : Marque -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-gold-400 to-emeraldacc flex items-center justify-center">
+                            <i class="fa-solid fa-play text-black text-sm ml-0.5"></i>
+                        </div>
+                        <span class="font-serif text-xl font-extrabold tracking-wider text-white">SUNUDRAMA</span>
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Plateforme de streaming sénégalaise dédiée aux drames sociaux, récits de terroir, jeunesse et créations originales tournées entre Dakar, Tambacounda et le fleuve.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="#accueil" aria-label="Instagram" class="w-9 h-9 rounded-full bg-cardbg hover:bg-gold-500 hover:text-black flex items-center justify-center text-zinc-400 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#accueil" aria-label="TikTok" class="w-9 h-9 rounded-full bg-cardbg hover:bg-gold-500 hover:text-black flex items-center justify-center text-zinc-400 transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#accueil" aria-label="YouTube" class="w-9 h-9 rounded-full bg-cardbg hover:bg-gold-500 hover:text-black flex items-center justify-center text-zinc-400 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#accueil" aria-label="X" class="w-9 h-9 rounded-full bg-cardbg hover:bg-gold-500 hover:text-black flex items-center justify-center text-zinc-400 transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Colonne 2 : Catalogue & Créateurs -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Catalogue & Créateurs</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><button onclick="setCategoryFilter('Drame Social'); document.getElementById('series').scrollIntoView({behavior:'smooth'});" class="hover:text-gold-400 transition-colors">Drame Social</button></li>
+                        <li><button onclick="setCategoryFilter('Terroir & Famille'); document.getElementById('series').scrollIntoView({behavior:'smooth'});" class="hover:text-gold-400 transition-colors">Terroir & Famille</button></li>
+                        <li><button onclick="setCategoryFilter('Jeunesse & Rêves'); document.getElementById('series').scrollIntoView({behavior:'smooth'});" class="hover:text-gold-400 transition-colors">Jeunesse & Rêves</button></li>
+                        <li><button onclick="setCategoryFilter('Exclusifs'); document.getElementById('series').scrollIntoView({behavior:'smooth'});" class="hover:text-gold-400 transition-colors">Exclusifs SUNUDRAMA</button></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 3 : Légal & Aide -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Aide & Légal</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><a href="#abonnement" class="hover:text-gold-400 transition-colors">Centre d'aide</a></li>
+                        <li><a href="#abonnement" class="hover:text-gold-400 transition-colors">Conditions d'utilisation</a></li>
+                        <li><a href="#abonnement" class="hover:text-gold-400 transition-colors">Politique de confidentialité</a></li>
+                        <li><a href="#abonnement" class="hover:text-gold-400 transition-colors">Paiement Wave & Orange Money</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 4 : Application Mobile & Data Saver -->
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider">Streaming léger & rapide</h4>
+                    <p class="text-xs text-zinc-400">Qualité adaptable (480p Data Saver à 1080p HD) et sous-titres Français, Wolof et Pulaar.</p>
+                    <div class="flex flex-col gap-2.5">
+                        <button onclick="showToast('Application SUNUDRAMA Android prête au téléchargement !', 'gold')" class="flex items-center gap-3 bg-cardbg hover:bg-zinc-800 border border-zinc-700 px-4 py-2.5 rounded-xl transition-colors text-left">
+                            <i class="fa-brands fa-google-play text-xl text-gold-400"></i>
+                            <div>
+                                <div class="text-[10px] text-zinc-400 uppercase">Disponible sur</div>
+                                <div class="text-xs font-bold text-white">Google Play</div>
+                            </div>
+                        </button>
+                        <button onclick="showToast('Application SUNUDRAMA iOS disponible sur l’App Store.', 'gold')" class="flex items-center gap-3 bg-cardbg hover:bg-zinc-800 border border-zinc-700 px-4 py-2.5 rounded-xl transition-colors text-left">
+                            <i class="fa-brands fa-apple text-2xl text-white"></i>
+                            <div>
+                                <div class="text-[10px] text-zinc-400 uppercase">Télécharger dans</div>
+                                <div class="text-xs font-bold text-white">l'App Store</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <p>© 2026 SUNUDRAMA • Dakar, Sénégal. Tous droits réservés.</p>
+                <p>Streaming sénégalais • Qualité 480p Data Saver à 1080p HD • Français, Wolof & Pulaar</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LECTEUR VIDÉO INTERACTIF (POPUP MODAL)                                -->
+    <!-- ===================================================================== -->
+    <div id="player-modal" class="hidden fixed inset-0 z-[70] bg-black/95 backdrop-blur-md overflow-y-auto">
+        <div class="max-w-6xl mx-auto px-4 py-6 min-h-screen flex flex-col justify-center">
+            <!-- Barre supérieure du lecteur -->
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <span id="player-badge" class="px-2.5 py-1 rounded bg-gold-500 text-black text-xs font-extrabold uppercase">Saison 1 • Ép. 1</span>
+                    <h2 id="player-series-title" class="font-serif text-lg sm:text-2xl font-bold text-white truncate">Titre de la série</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleFavoriteFromPlayer()" id="player-fav-btn" class="px-3.5 py-2 rounded-xl bg-cardbg hover:bg-zinc-800 border border-zinc-700 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                        <i class="fa-solid fa-plus text-gold-400"></i>
+                        <span>Ma Liste</span>
+                    </button>
+                    <button onclick="closePlayer()" class="w-10 h-10 rounded-xl bg-cardbg hover:bg-crimson-600 text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grille Lecteur + Commentaires en direct -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Zone Vidéo (2 colonnes sur grand écran) -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div id="video-stage" class="relative aspect-video w-full rounded-2xl overflow-hidden bg-black border border-zinc-800 shadow-2xl flex flex-col justify-between select-none">
+                        <!-- Scène animée simulée -->
+                        <div id="video-canvas-scene" class="absolute inset-0 flex items-center justify-center"></div>
+
+                        <!-- Filigrane qualité & langue -->
+                        <div class="relative z-10 p-4 flex justify-between items-start pointer-events-none">
+                            <span class="px-2.5 py-1 rounded-md bg-black/65 text-[11px] font-bold tracking-wider text-gold-400 border border-white/10">
+                                SUNUDRAMA PLAYER
+                            </span>
+                            <div class="flex gap-2">
+                                <span id="active-quality-pill" class="px-2.5 py-1 rounded-md bg-black/65 text-[11px] font-semibold text-emeraldacc border border-emeraldacc/30">
+                                    1080p HD
+                                </span>
+                                <span id="active-audio-pill" class="px-2.5 py-1 rounded-md bg-black/65 text-[11px] font-semibold text-zinc-200 border border-white/10">
+                                    Français
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Sous-titres dynamiques -->
+                        <div class="relative z-10 px-6 text-center pointer-events-none">
+                            <p id="subtitle-display" class="inline-block bg-black/80 text-gold-300 text-sm sm:text-base font-medium px-4 py-1.5 rounded-lg shadow-lg">
+                                « Quand tu quittes ta terre longtemps, tu crois que le temps a effacé les dettes... »
+                            </p>
+                        </div>
+
+                        <!-- Contrôles vidéo en bas -->
+                        <div class="relative z-10 bg-gradient-to-t from-black via-black/85 to-transparent p-4 space-y-3">
+                            <!-- Barre de progression -->
+                            <div onclick="seekVideo(event)" class="w-full h-2 bg-zinc-700/80 rounded-full cursor-pointer overflow-hidden group">
+                                <div id="video-progress-bar" class="h-full bg-gradient-to-r from-gold-500 to-emeraldacc w-1/4 rounded-full relative transition-all duration-300"></div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-4">
+                                    <button onclick="togglePlayPause()" id="play-pause-btn" class="text-white hover:text-gold-400 transition-colors">
+                                        <i id="ctrl-play-icon" class="fa-solid fa-pause text-base"></i>
+                                    </button>
+                                    <button onclick="skipSeconds(-10)" title="Reculer 10s" class="text-zinc-300 hover:text-white text-xs font-bold">
+                                        <i class="fa-solid fa-rotate-left mr-1"></i>10s
+                                    </button>
+                                    <button onclick="skipSeconds(10)" title="Avancer 10s" class="text-zinc-300 hover:text-white text-xs font-bold">
+                                        10s<i class="fa-solid fa-rotate-right ml-1"></i>
+                                    </button>
+                                    <span class="text-xs text-zinc-300 font-mono">
+                                        <span id="video-current-time">11:04</span> / <span id="video-duration">46:00</span>
+                                    </span>
+                                </div>
+
+                                <!-- Sélecteurs Langue & Qualité (dont 480p Data Saver) -->
+                                <div class="flex items-center gap-2 sm:gap-3">
+                                    <select id="subtitle-select" onchange="changeSubtitleLang(this.value)" class="bg-cardbg/95 border border-zinc-700 text-xs text-white rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-gold-500">
+                                        <option value="fr">Audio / ST : Français</option>
+                                        <option value="wo">Audio / ST : Wolof</option>
+                                        <option value="ff">Audio / ST : Pulaar</option>
+                                        <option value="off">Sans sous-titres</option>
+                                    </select>
+
+                                    <select id="quality-select" onchange="changeQuality(this.value)" class="bg-cardbg/95 border border-zinc-700 text-xs text-white rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-gold-500">
+                                        <option value="1080p HD">1080p HD</option>
+                                        <option value="720p">720p</option>
+                                        <option value="480p Data Saver">480p Data Saver</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bouton Play central quand en pause -->
+                        <button id="center-play-overlay" onclick="togglePlayPause()" class="hidden absolute inset-0 m-auto w-16 h-16 rounded-full bg-gold-500/90 text-black flex items-center justify-center text-2xl shadow-2xl z-20">
+                            <i id="center-play-icon" class="fa-solid fa-play ml-1"></i>
+                        </button>
+                    </div>
+
+                    <!-- Description & Sélecteur d'Épisodes -->
+                    <div class="bg-cardbg border border-zinc-800 rounded-2xl p-5 space-y-4">
+                        <div>
+                            <h3 id="player-episode-heading" class="text-base sm:text-lg font-bold text-white">Épisode 1 : Le Retour de la Route</h3>
+                            <p id="player-episode-desc" class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">
+                                De retour au pays, Birane affronte les attentes de sa famille et les premiers défis de l’entreprise familiale.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Épisodes disponibles</h4>
+                            <div id="episode-selector-list" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <!-- Boutons d'épisodes injectés par JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne Droite : Réactions & Commentaires en Direct -->
+                <div class="bg-cardbg border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between h-[520px] lg:h-auto">
+                    <div>
+                        <div class="flex items-center justify-between pb-3 border-b border-zinc-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-crimson-600 animate-pulse"></span>
+                                <h3 class="font-bold text-sm text-white">Discussion en direct</h3>
+                            </div>
+                            <span id="comment-count" class="text-xs text-zinc-400">3</span>
+                        </div>
+
+                        <!-- Réactions rapides -->
+                        <div class="grid grid-cols-4 gap-2 py-3 border-b border-zinc-800/80">
+                            <button onclick="sendQuickReaction('🔥')" class="bg-obsidian hover:bg-zinc-800 border border-zinc-800 rounded-xl py-2 flex flex-col items-center gap-0.5 transition">
+                                <span class="text-base">🔥</span>
+                                <span id="rx-fire" class="text-[11px] font-bold text-zinc-300">24</span>
+                            </button>
+                            <button onclick="sendQuickReaction('👏')" class="bg-obsidian hover:bg-zinc-800 border border-zinc-800 rounded-xl py-2 flex flex-col items-center gap-0.5 transition">
+                                <span class="text-base">👏</span>
+                                <span id="rx-clap" class="text-[11px] font-bold text-zinc-300">18</span>
+                            </button>
+                            <button onclick="sendQuickReaction('❤️')" class="bg-obsidian hover:bg-zinc-800 border border-zinc-800 rounded-xl py-2 flex flex-col items-center gap-0.5 transition">
+                                <span class="text-base">❤️</span>
+                                <span id="rx-heart" class="text-[11px] font-bold text-zinc-300">31</span>
+                            </button>
+                            <button onclick="sendQuickReaction('😮')" class="bg-obsidian hover:bg-zinc-800 border border-zinc-800 rounded-xl py-2 flex flex-col items-center gap-0.5 transition">
+                                <span class="text-base">😮</span>
+                                <span id="rx-wow" class="text-[11px] font-bold text-zinc-300">12</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Liste des commentaires -->
+                    <div id="comments-list" class="flex-1 overflow-y-auto py-3 space-y-3 text-xs">
+                        <!-- Commentaires injectés par JS -->
+                    </div>
+
+                    <!-- Formulaire d'envoi de commentaire -->
+                    <form onsubmit="addComment(event)" class="pt-3 border-t border-zinc-800 flex gap-2">
+                        <input 
+                            type="text" 
+                            id="new-comment-input" 
+                            placeholder="Réagir à cet épisode..." 
+                            required
+                            class="flex-1 bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-gold-500"
+                        >
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-bold text-xs transition-colors">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE CONNEXION / ABONNEMENT WAVE & ORANGE MONEY                     -->
+    <!-- ===================================================================== -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cardbg border border-zinc-800 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="auth-modal-content">
+                <!-- Contenu dynamique -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIQUE JAVASCRIPT COMPLÈTE                                           -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. BASE DE DONNÉES DES SÉRIES & COURTS-MÉTRAGES SÉNÉGALAIS / OUEST-AFRICAINS
+        const SERIES_DATA = [
+            {
+                id: 'le-prix-du-retour',
+                title: 'Le Prix du Retour',
+                origin: 'Sénégal',
+                year: 2026,
+                seasons: 'Saison 1',
+                episodesCount: 12,
+                durationLabel: '46 min',
+                rating: '4.9',
+                genre: 'Drame Social • Terroir & Famille',
+                categories: ['Drame Social', 'Terroir & Famille', 'Exclusifs'],
+                isTrending: true,
+                isTerroir: true,
+                isNew: true,
+                badge: 'Série Originale',
+                palette: ['#991b1b', '#f59e0b', '#0a0b0e'],
+                icon: 'fa-sun',
+                synopsis: 'Après des années d’absence entre ambitions urbaines et réalités familiales, Birane rentre au Sénégal pour reprendre l’affaire familiale menacée. Entre secrets enfouis, solidarité et choix moraux, chaque décision a un prix.',
+                episodes: [
+                    { num: 1, title: 'Le Retour de la Route', duration: '46:00', desc: 'De retour au pays, Birane affronte les attentes de sa famille et les premiers défis de l’entreprise familiale.' },
+                    { num: 2, title: 'Les Secrets de la Maison', duration: '44:20', desc: 'Un document oublié révèle une vérité que certains voulaient garder cachée.' },
+                    { num: 3, title: 'Le Poids des Promesses', duration: '47:10', desc: 'Les choix passés rattrapent le foyer lorsque surgit une décision financière critique.' },
+                    { num: 4, title: 'Entre Deux Rives', duration: '49:05', desc: 'Birane doit choisir entre préserver l’unité familiale ou tout recommencer.' }
+                ]
+            },
+            {
+                id: 'les-eaux-de-ndar',
+                title: 'Les Eaux de Ndar',
+                origin: 'Sénégal • Saint-Louis',
+                year: 2026,
+                seasons: 'Saison 2',
+                episodesCount: 16,
+                durationLabel: '48 min',
+                rating: '4.8',
+                genre: 'Terroir & Famille • Exclusifs',
+                categories: ['Terroir & Famille', 'Exclusifs'],
+                isTrending: true,
+                isTerroir: true,
+                isNew: true,
+                badge: 'Exclusif',
+                palette: ['#065f46', '#f59e0b', '#0a0b0e'],
+                icon: 'fa-water',
+                synopsis: 'Sur les rives chargées d’histoire du fleuve à Saint-Louis, une famille de pêcheurs et d’artisans lutte pour préserver son patrimoine face aux mutations côtières.',
+                episodes: [
+                    { num: 1, title: 'Marée d’Hivernage', duration: '48:00', desc: 'Le fleuve et l’océan dictent le rythme d’un quartier en pleine mutation.' },
+                    { num: 2, title: 'Pont Faidherbe', duration: '45:15', desc: 'Une lettre retrouvée ravive une ancienne histoire familiale.' },
+                    { num: 3, title: 'La Pirogue d’Or', duration: '46:40', desc: 'Les jeunes de la communauté inventent une nouvelle solidarité.' },
+                    { num: 4, title: 'L’Aube sur le Fleuve', duration: '50:00', desc: 'Un tournant décisif pour toute la concession.' }
+                ]
+            },
+            {
+                id: 'dakar-atelier-221',
+                title: 'Dakar Atelier 221',
+                origin: 'Sénégal • Dakar',
+                year: 2026,
+                seasons: 'Saison 1',
+                episodesCount: 10,
+                durationLabel: '38 min',
+                rating: '4.7',
+                genre: 'Jeunesse & Rêves • Drame Social',
+                categories: ['Jeunesse & Rêves', 'Drame Social'],
+                isTrending: true,
+                isTerroir: false,
+                isNew: true,
+                badge: 'Nouvel Ép.',
+                palette: ['#7f1d1d', '#f59e0b', '#0a0b0e'],
+                icon: 'fa-scissors',
+                synopsis: 'À Dakar, de jeunes créateurs, monteurs et artisans indépendants unissent leurs talents pour bâtir une maison de création fidèle à l’énergie de la ville.',
+                episodes: [
+                    { num: 1, title: 'Premier Fil', duration: '38:00', desc: 'Une commande surprise met le petit atelier sous pression.' },
+                    { num: 2, title: 'Nuit à la Médina', duration: '36:50', desc: 'Trouver l’inspiration au cœur des ruelles animées.' },
+                    { num: 3, title: 'Le Défi du Podium', duration: '41:10', desc: 'Rien ne se passe comme prévu à quelques heures de la présentation.' },
+                    { num: 4, title: 'Leur Propre Voie', duration: '40:00', desc: 'L’audace paie face aux doutes de l’entourage.' }
+                ]
+            },
+            {
+                id: 'les-gardiennes-du-sahel',
+                title: 'Les Gardiennes du Sahel',
+                origin: 'Sénégal • Tambacounda',
+                year: 2026,
+                seasons: 'Saison 1',
+                episodesCount: 8,
+                durationLabel: '42 min',
+                rating: '4.9',
+                genre: 'Drame Social • Terroir & Famille',
+                categories: ['Drame Social', 'Terroir & Famille', 'Exclusifs'],
+                isTrending: true,
+                isTerroir: true,
+                isNew: true,
+                badge: 'Exclusif',
+                palette: ['#b45309', '#991b1b', '#0a0b0e'],
+                icon: 'fa-seedling',
+                synopsis: 'À Tambacounda, des femmes d’une coopérative maraîchère et familiale transforment leur quotidien malgré les défis du climat et de la transmission.',
+                episodes: [
+                    { num: 1, title: 'La Première Récolte', duration: '42:00', desc: 'Awa prend la tête d’un projet collectif audacieux.' },
+                    { num: 2, title: 'Vent d’Harmattan', duration: '41:20', desc: 'Un imprévu climatique menace le travail de toute l’année.' },
+                    { num: 3, title: 'Voix des Femmes', duration: '43:30', desc: 'La solidarité du village fait toute la différence.' },
+                    { num: 4, title: 'Horizon Vert', duration: '45:00', desc: 'Une reconnaissance inattendue ouvre de nouvelles portes.' }
+                ]
+            },
+            {
+                id: 'lettre-de-casamance',
+                title: 'Lettre de Casamance',
+                origin: 'Sénégal • Ziguinchor',
+                year: 2025,
+                seasons: 'Court-Métrage',
+                episodesCount: 4,
+                durationLabel: '28 min',
+                rating: '4.8',
+                genre: 'Terroir & Famille • Jeunesse & Rêves',
+                categories: ['Terroir & Famille', 'Jeunesse & Rêves'],
+                isTrending: false,
+                isTerroir: true,
+                isNew: false,
+                badge: 'Court-Métrage',
+                palette: ['#047857', '#f59e0b', '#0a0b0e'],
+                icon: 'fa-envelope-open-text',
+                synopsis: 'Sous les manguiers en fleurs, un jeune musicien retrouve le cahier oublié de sa grand-mère qui éclaire son propre chemin de retour.',
+                episodes: [
+                    { num: 1, title: 'Sous les Manguiers', duration: '28:00', desc: 'Un retour paisible qui se transforme en quête intime.' },
+                    { num: 2, title: 'La Mélodie Perdue', duration: '27:15', desc: 'Chaque page du cahier résonne avec une histoire vraie.' },
+                    { num: 3, title: 'Rives du Fleuve', duration: '29:00', desc: 'Une rencontre inattendue change le regard de Salif.' },
+                    { num: 4, title: 'La Réponse', duration: '30:10', desc: 'Le dernier mot de la lettre est enfin compris.' }
+                ]
+            },
+            {
+                id: 'etoiles-de-pikine',
+                title: 'Étoiles de Pikine',
+                origin: 'Sénégal • Dakar',
+                year: 2026,
+                seasons: 'Saison 1',
+                episodesCount: 14,
+                durationLabel: '39 min',
+                rating: '4.7',
+                genre: 'Jeunesse & Rêves • Drame Social',
+                categories: ['Jeunesse & Rêves', 'Drame Social'],
+                isTrending: true,
+                isTerroir: false,
+                isNew: true,
+                badge: 'Tendance',
+                palette: ['#991b1b', '#f59e0b', '#0a0b0e'],
+                icon: 'fa-star',
+                synopsis: 'Entre passion de la scène, responsabilité familiale et rêves d’avenir au Sénégal, la jeunesse trace sa route avec courage.',
+                episodes: [
+                    { num: 1, title: 'Les Planches du Quartier', duration: '39:00', desc: 'Une troupe amateur prépare sa première grande pièce.' },
+                    { num: 2, title: 'Entre Deux Rives', duration: '37:40', desc: 'Concilier les attentes de la maison et l’appel de la scène.' },
+                    { num: 3, title: 'Sous les Projecteurs', duration: '40:20', desc: 'La répétition générale révèle des talents cachés.' },
+                    { num: 4, title: 'Le Rideau se Lève', duration: '42:00', desc: 'Une soirée mémorable pour tout le quartier.' }
+                ]
+            }
+        ];
+
+        // Sous-titres / textes simulés par langue (Français, Wolof, Pulaar)
+        const SUBTITLES_SAMPLE = {
+            fr: [
+                "« Quand tu quittes ta terre longtemps, tu crois que le temps a effacé les dettes... »",
+                "« La vérité d'une famille ne se cache jamais bien longtemps dans l'ombre. »",
+                "« Notre force a toujours été de rester debout ensemble, quoi qu'il arrive. »"
+            ],
+            wo: [
+                "« Boo demee ba yàgg ci sa réew, yaakaar nga ne jamono dafa far yépp... »",
+                "« Dëggu njaboot du mën a nëbbu ba fàww. »",
+                "« Sunu kàttan moo di taxawandoo, lu mës a xew. »"
+            ],
+            ff: [
+                "« To a yahi to woɗɗi leydi maa, aɗa sikki sahaa ina momta fof... »",
+                "« Goonga galle meeɗaa suuɗaade haa abada. »",
+                "« Doole men ko daranaade wondude, kala ko waawi arde. »"
+            ],
+            off: [""]
+        };
+
+        // État global persisté dans localStorage
+        let myList = JSON.parse(localStorage.getItem('sunudrama_mylist')) || ['le-prix-du-retour'];
+        let currentCategory = 'Tout';
+        let currentSeries = null;
+        let currentEpisodeNum = 1;
+        let isPlaying = true;
+        let progressInterval = null;
+        let currentProgress = 24;
+        let currentUser = JSON.parse(localStorage.getItem('sunudrama_user')) || null;
+
+        let reactionsCount = { fire: 24, clap: 18, heart: 31, wow: 12 };
+        let commentsData = JSON.parse(localStorage.getItem('sunudrama_comments')) || [
+            { author: 'Moussa Kane (Dakar)', text: 'Le Prix du Retour touche droit au cœur ! Les décors et le jeu d’acteurs sont top 🔥', time: 'Il y a 10 min' },
+            { author: 'Coumba Sow (Tambacounda)', text: 'Enfin une série qui parle de notre réalité avec autant de respect et d’émotion.', time: 'Il y a 38 min' },
+            { author: 'Ibrahima Fall (Saint-Louis)', text: 'Le mode 480p Data Saver est super pratique quand la connexion baisse.', time: 'Il y a 1 h' }
+        ];
+
+        // 2. INITIALISATION AU CHARGEMENT
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAllCategories();
+            updateMyListUI();
+            updateUserUI();
+        });
+
+        // 3. GÉNÉRATION D'AFFICHES CINÉMATOGRAPHIQUES SVG/CSS
+        function generatePosterVisual(series) {
+            const [c1, c2, c3] = series.palette;
+            return `
+                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between p-4 select-none" 
+                     style="background: radial-gradient(circle at 80% 20%, ${c2}55 0%, transparent 55%), linear-gradient(160deg, ${c1} 0%, ${c3} 95%);">
+                    <!-- Motif géométrique subtil en filigrane -->
+                    <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+                        <pattern id="pat-${series.id}" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <path d="M20 0 L40 20 L20 40 L0 20 Z" fill="none" stroke="#fbbf24" stroke-width="1"/>
+                            <circle cx="20" cy="20" r="3" fill="#fbbf24"/>
+                        </pattern>
+                        <rect width="100%" height="100%" fill="url(#pat-${series.id})"/>
+                    </svg>
+
+                    <!-- Haut de l'affiche : Badge & Note -->
+                    <div class="relative z-10 flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-black/65 text-gold-400 border border-gold-500/35 backdrop-blur-xs">
+                            ${series.badge}
+                        </span>
+                        <span class="flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/65 text-white text-xs font-bold">
+                            <i class="fa-solid fa-star text-gold-400 text-[10px]"></i> ${series.rating}
+                        </span>
+                    </div>
+
+                    <!-- Icône artistique centrale -->
+                    <div class="relative z-10 my-auto flex justify-center">
+                        <div class="w-16 h-16 rounded-full bg-white/5 border border-white/15 backdrop-blur-xs flex items-center justify-center shadow-inner">
+                            <i class="fa-solid ${series.icon} text-2xl text-gold-400/90"></i>
+                        </div>
+                    </div>
+
+                    <!-- Bas de l'affiche : Titre typographié façon affiche de film -->
+                    <div class="relative z-10 text-center space-y-1">
+                        <div class="text-[10px] uppercase tracking-[0.18em] text-gold-300/85 font-semibold">${series.origin}</div>
+                        <h3 class="font-serif font-extrabold text-white text-lg leading-tight drop-shadow-md">
+                            ${series.title}
+                        </h3>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 4. CRÉATION D'UNE CARTE DE SÉRIE
+        function createSeriesCard(series, isHorizontalGrid = false) {
+            const isFav = myList.includes(series.id);
+            const widthClass = isHorizontalGrid ? 'w-full' : 'w-48 sm:w-56 shrink-0';
+
+            return `
+                <div class="poster-card group relative ${widthClass} bg-cardbg rounded-2xl overflow-hidden border border-zinc-800/80 flex flex-col">
+                    <!-- Affiche 2:3 -->
+                    <div class="relative aspect-[2/3] w-full overflow-hidden cursor-pointer" onclick="openSeriesDetailModal('${series.id}')">
+                        ${generatePosterVisual(series)}
+
+                        <!-- Overlay au survol avec boutons Lecture & Fiche -->
+                        <div class="absolute inset-0 bg-black/75 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-center gap-2.5">
+                            <button onclick="event.stopPropagation(); openPlayer('${series.id}', 1)" class="w-12 h-12 rounded-full bg-gradient-to-r from-gold-400 to-amber-600 text-black flex items-center justify-center text-lg shadow-xl shadow-gold-500/40 transform scale-90 group-hover:scale-100 transition-transform" title="Lecture Épisode 1">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </button>
+                            <span class="text-xs font-bold text-white uppercase tracking-wider">Fiche & Synopsis</span>
+                            <span class="px-2 py-0.5 rounded bg-emeraldacc/20 border border-emeraldacc/40 text-emeraldacc text-[10px] font-bold">HD • Data Saver</span>
+                        </div>
+
+                        <!-- Bouton Favori rapide en bas à droite -->
+                        <button onclick="event.stopPropagation(); toggleFavorite('${series.id}')" 
+                                title="${isFav ? 'Retirer de Ma Liste' : 'Ajouter à Ma Liste'}"
+                                class="absolute bottom-3 right-3 z-20 w-9 h-9 rounded-full ${isFav ? 'bg-crimson-600 text-white' : 'bg-black/80 text-zinc-200 hover:text-gold-400'} border border-white/15 flex items-center justify-center transition-all shadow-lg">
+                            <i class="fa-solid ${isFav ? 'fa-check' : 'fa-plus'} text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Informations sous l'affiche : Note, Épisodes, Durée & Fiche -->
+                    <div class="p-3.5 flex-1 flex flex-col justify-between bg-cardbg">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 onclick="openSeriesDetailModal('${series.id}')" class="font-bold text-sm text-white group-hover:text-gold-400 transition-colors truncate cursor-pointer">
+                                    ${series.title}
+                                </h4>
+                                <button onclick="openSeriesDetailModal('${series.id}')" title="Voir la fiche détaillée" class="text-[11px] text-zinc-400 hover:text-gold-400 shrink-0">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-zinc-400 mt-0.5 truncate">${series.origin} • ${series.year || 2026}</p>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-zinc-400 mt-3 pt-2.5 border-t border-zinc-800/80">
+                            <span>${series.episodesCount} ép. • ${series.durationLabel}</span>
+                            <span class="text-gold-400 font-bold"><i class="fa-solid fa-star text-[10px]"></i> ${series.rating}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 5. FILTRES PAR CATÉGORIE & RENDU DES CARROUSELS
+        function setCategoryFilter(category) {
+            currentCategory = category;
+
+            // Mise à jour visuelle des boutons filtres
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-cat') === category;
+                if (isSelected) {
+                    btn.className = 'cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-black transition-all';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian text-zinc-300 hover:text-white border border-zinc-800 transition-all';
+                }
+            });
+
+            const filteredSection = document.getElementById('filtered-catalog-section');
+            const filteredGrid = document.getElementById('filtered-catalog-grid');
+            const filteredTitle = document.getElementById('filtered-title');
+            const filteredSubtitle = document.getElementById('filtered-subtitle');
+
+            if (category === 'Tout') {
+                filteredSection.classList.add('hidden');
+            } else {
+                const matches = SERIES_DATA.filter(s => s.categories.includes(category));
+                filteredSection.classList.remove('hidden');
+                filteredTitle.textContent = category;
+                filteredSubtitle.textContent = `${matches.length} œuvre${matches.length > 1 ? 's' : ''} disponible${matches.length > 1 ? 's' : ''} dans « ${category} »`;
+                filteredGrid.innerHTML = matches.map(s => createSeriesCard(s, true)).join('');
+            }
+        }
+
+        function renderAllCategories() {
+            const tendances = SERIES_DATA.filter(s => s.isTrending);
+            const terroir = SERIES_DATA.filter(s => s.isTerroir);
+            const nouveautes = SERIES_DATA.filter(s => s.isNew).slice(0, 4);
+
+            document.getElementById('row-tendances').innerHTML = tendances.map(s => createSeriesCard(s)).join('');
+            document.getElementById('row-terroir').innerHTML = terroir.map(s => createSeriesCard(s)).join('');
+
+            // Grille spéciale Nouveaux Épisodes & Courts-Métrages
+            document.getElementById('grid-nouveautes').innerHTML = nouveautes.map(s => `
+                <div onclick="openPlayer('${s.id}', ${s.episodes.length})" class="group bg-cardbg border border-zinc-800 hover:border-gold-500/50 rounded-2xl overflow-hidden cursor-pointer transition-all flex flex-col">
+                    <div class="relative h-40 overflow-hidden">
+                        ${generatePosterVisual(s)}
+                        <div class="absolute inset-0 bg-gradient-to-t from-cardbg via-transparent to-transparent"></div>
+                        <div class="absolute bottom-3 left-3 flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-crimson-600 text-white text-[11px] font-bold">
+                                Ép. ${s.episodes.length} • ${s.durationLabel}
+                            </span>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                            <div class="w-12 h-12 rounded-full bg-gold-500 text-black flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center text-xs text-zinc-400 mb-1">
+                                <span>${s.origin}</span>
+                                <span class="text-gold-400 font-bold"><i class="fa-solid fa-star text-[10px]"></i> ${s.rating}</span>
+                            </div>
+                            <h3 class="font-bold text-white group-hover:text-gold-400 transition-colors">${s.title}</h3>
+                            <p class="text-xs text-zinc-400 mt-1 line-clamp-2">${s.synopsis}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            if (currentCategory !== 'Tout') {
+                setCategoryFilter(currentCategory);
+            }
+        }
+
+        // Défilement horizontal fluide des carrousels
+        function scrollRow(rowId, direction) {
+            const container = document.getElementById(rowId);
+            const scrollAmount = container.clientWidth * 0.75;
+            container.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+
+        // 6. GESTION DE "MA LISTE" (FAVORIS PERSISTÉS EN LOCALSTORAGE)
+        function toggleFavorite(seriesId) {
+            const series = SERIES_DATA.find(s => s.id === seriesId);
+            if (!series) return;
+
+            const index = myList.indexOf(seriesId);
+            if (index === -1) {
+                myList.push(seriesId);
+                showToast(`« ${series.title} » ajouté à Ma Liste`, 'gold');
+            } else {
+                myList.splice(index, 1);
+                showToast(`« ${series.title} » retiré de Ma Liste`, 'neutral');
+            }
+
+            localStorage.setItem('sunudrama_mylist', JSON.stringify(myList));
+            renderAllCategories();
+            updateMyListUI();
+            updateHeroFavButton();
+        }
+
+        function toggleFavoriteFromPlayer() {
+            if (currentSeries) {
+                toggleFavorite(currentSeries.id);
+                updatePlayerFavButton();
+            }
+        }
+
+        function clearMyList() {
+            myList = [];
+            localStorage.setItem('sunudrama_mylist', JSON.stringify(myList));
+            renderAllCategories();
+            updateMyListUI();
+            updateHeroFavButton();
+            showToast('Ma Liste a été vidée.', 'neutral');
+        }
+
+        function updateMyListUI() {
+            const countBadge = document.getElementById('nav-list-count');
+            const section = document.getElementById('my-list-section');
+            const grid = document.getElementById('my-list-grid');
+            const badge = document.getElementById('mylist-badge');
+
+            countBadge.textContent = myList.length;
+            badge.textContent = myList.length;
+
+            if (myList.length === 0) {
+                section.classList.add('hidden');
+            } else {
+                section.classList.remove('hidden');
+                const favSeries = SERIES_DATA.filter(s => myList.includes(s.id));
+                grid.innerHTML = favSeries.map(s => createSeriesCard(s, true)).join('');
+            }
+            updateHeroFavButton();
+        }
+
+        function updateHeroFavButton() {
+            const btn = document.getElementById('hero-fav-btn');
+            const isFav = myList.includes('le-prix-du-retour');
+            if (isFav) {
+                btn.innerHTML = `<i class="fa-solid fa-check text-emeraldacc"></i><span>Dans Ma Liste</span>`;
+                btn.classList.add('border-emeraldacc/50');
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-plus text-gold-400"></i><span>+ Ma Liste</span>`;
+                btn.classList.remove('border-emeraldacc/50');
+            }
+        }
+
+        function scrollToMyList() {
+            if (myList.length === 0) {
+                showToast('Ma Liste est vide. Cliquez sur "+" sur une série pour l’enregistrer.', 'gold');
+                return;
+            }
+            document.getElementById('my-list-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 7. RECHERCHE INTERACTIVE EN TEMPS RÉEL
+        function handleSearch(query) {
+            const dropdown = document.getElementById('search-results-dropdown');
+            const list = document.getElementById('search-results-list');
+            const countEl = document.getElementById('search-count');
+            const clearBtn = document.getElementById('clear-search');
+
+            const trimmed = query.trim().toLowerCase();
+            if (!trimmed) {
+                dropdown.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+            const matches = SERIES_DATA.filter(s =>
+                s.title.toLowerCase().includes(trimmed) ||
+                s.genre.toLowerCase().includes(trimmed) ||
+                s.origin.toLowerCase().includes(trimmed) ||
+                s.synopsis.toLowerCase().includes(trimmed)
+            );
+
+            countEl.textContent = `${matches.length} résultat${matches.length > 1 ? 's' : ''}`;
+            dropdown.classList.remove('hidden');
+
+            if (matches.length === 0) {
+                list.innerHTML = `<div class="p-4 text-center text-xs text-zinc-400">Aucune œuvre trouvée pour « ${query} »</div>`;
+                return;
+            }
+
+            list.innerHTML = matches.map(s => `
+                <div onclick="openPlayer('${s.id}', 1); clearSearch();" class="p-3 hover:bg-zinc-800/80 cursor-pointer flex items-center gap-3 transition-colors">
+                    <div class="w-10 h-14 rounded-lg overflow-hidden shrink-0 flex items-center justify-center" style="background: linear-gradient(135deg, ${s.palette[0]}, ${s.palette[1]})">
+                        <i class="fa-solid ${s.icon} text-white text-sm"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm font-bold text-white truncate">${s.title}</div>
+                        <div class="text-xs text-zinc-400 truncate">${s.origin} • ${s.durationLabel}</div>
+                    </div>
+                    <i class="fa-solid fa-circle-play text-gold-400 text-lg"></i>
+                </div>
+            `).join('');
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('search-results-dropdown').classList.add('hidden');
+            document.getElementById('clear-search').classList.add('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const searchContainer = document.getElementById('search-input').parentElement.parentElement;
+            if (!searchContainer.contains(e.target)) {
+                document.getElementById('search-results-dropdown').classList.add('hidden');
+            }
+        });
+
+        // 8. LECTEUR VIDÉO INTERACTIF (POPUP PLAYER)
+        function openPlayer(seriesId, episodeNum = 1) {
+            const series = SERIES_DATA.find(s => s.id === seriesId);
+            if (!series) return;
+
+            currentSeries = series;
+            currentEpisodeNum = episodeNum;
+
+            document.getElementById('player-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            document.getElementById('player-series-title').textContent = series.title;
+            updatePlayerFavButton();
+            renderEpisodeButtons();
+            loadEpisode(episodeNum);
+            renderComments();
+            startSimulatedPlayback();
+        }
+
+        function closePlayer() {
+            document.getElementById('player-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+            clearInterval(progressInterval);
+        }
+
+        function loadEpisode(epNum) {
+            currentEpisodeNum = epNum;
+            const epData = currentSeries.episodes.find(e => e.num === epNum) || currentSeries.episodes[0];
+
+            document.getElementById('player-badge').textContent = `${currentSeries.seasons} • Ép. ${epData.num}`;
+            document.getElementById('player-episode-heading').textContent = `Épisode ${epData.num} : ${epData.title}`;
+            document.getElementById('player-episode-desc').textContent = epData.desc;
+            document.getElementById('video-duration').textContent = epData.duration;
+
+            const [c1, c2, c3] = currentSeries.palette;
+            document.getElementById('video-canvas-scene').innerHTML = `
+                <div class="w-full h-full flex flex-col items-center justify-center relative" style="background: radial-gradient(circle at center, ${c2}44 0%, ${c1}88 45%, ${c3} 100%);">
+                    <div class="w-24 h-24 rounded-full bg-gold-500/10 border border-gold-400/30 flex items-center justify-center animate-glow mb-4">
+                        <i class="fa-solid ${currentSeries.icon} text-4xl text-gold-400"></i>
+                    </div>
+                    <p class="font-serif text-xl sm:text-3xl font-bold text-white tracking-wide text-center px-4">${currentSeries.title}</p>
+                    <p class="text-xs sm:text-sm text-gold-400 mt-1 uppercase tracking-widest">Épisode ${epData.num} — ${epData.title}</p>
+                </div>
+            `;
+
+            currentProgress = 12;
+            document.getElementById('video-progress-bar').style.width = `${currentProgress}%`;
+            renderEpisodeButtons();
+            changeSubtitleLang(document.getElementById('subtitle-select').value);
+            changeQuality(document.getElementById('quality-select').value);
+        }
+
+        function renderEpisodeButtons() {
+            const container = document.getElementById('episode-selector-list');
+            container.innerHTML = currentSeries.episodes.map(ep => {
+                const active = ep.num === currentEpisodeNum;
+                return `
+                    <button onclick="loadEpisode(${ep.num})" class="p-3 rounded-xl border text-left transition-all ${active ? 'bg-gold-500/15 border-gold-500 text-white' : 'bg-obsidian border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-white'}">
+                        <div class="flex items-center justify-between text-xs font-bold mb-1">
+                            <span class="${active ? 'text-gold-400' : ''}">Épisode ${ep.num}</span>
+                            <span class="text-[10px] opacity-75">${ep.duration}</span>
+                        </div>
+                        <div class="text-xs truncate font-medium">${ep.title}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function startSimulatedPlayback() {
+            clearInterval(progressInterval);
+            isPlaying = true;
+            updatePlayIcons();
+
+            progressInterval = setInterval(() => {
+                if (!isPlaying) return;
+                currentProgress = (currentProgress + 0.4) % 100;
+                document.getElementById('video-progress-bar').style.width = `${currentProgress}%`;
+
+                const totalSeconds = 46 * 60;
+                const elapsed = Math.floor((currentProgress / 100) * totalSeconds);
+                const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
+                const secs = String(elapsed % 60).padStart(2, '0');
+                document.getElementById('video-current-time').textContent = `${mins}:${secs}`;
+
+                if (elapsed % 6 === 0) {
+                    const lang = document.getElementById('subtitle-select').value;
+                    if (lang !== 'off') {
+                        const lines = SUBTITLES_SAMPLE[lang];
+                        const idx = Math.floor(elapsed / 6) % lines.length;
+                        document.getElementById('subtitle-display').textContent = lines[idx];
+                    }
+                }
+            }, 1000);
+        }
+
+        function togglePlayPause() {
+            isPlaying = !isPlaying;
+            updatePlayIcons();
+        }
+
+        function updatePlayIcons() {
+            const iconClass = isPlaying ? 'fa-pause' : 'fa-play';
+            document.getElementById('ctrl-play-icon').className = `fa-solid ${iconClass} text-base`;
+            document.getElementById('center-play-icon').className = `fa-solid ${iconClass}`;
+        }
+
+        function seekVideo(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            currentProgress = Math.max(0, Math.min(100, (clickX / rect.width) * 100));
+            document.getElementById('video-progress-bar').style.width = `${currentProgress}%`;
+        }
+
+        function skipSeconds(delta) {
+            currentProgress = Math.max(0, Math.min(100, currentProgress + (delta > 0 ? 5 : -5)));
+            document.getElementById('video-progress-bar').style.width = `${currentProgress}%`;
+        }
+
+        function changeSubtitleLang(lang) {
+            const display = document.getElementById('subtitle-display');
+            const pill = document.getElementById('active-audio-pill');
+            const labels = {
+                fr: 'Audio & ST : Français',
+                wo: 'Audio & ST : Wolof',
+                ff: 'Audio & ST : Pulaar',
+                off: 'Sans sous-titres'
+            };
+            pill.textContent = labels[lang] || 'Français';
+
+            if (lang === 'off') {
+                display.classList.add('hidden');
+            } else {
+                display.classList.remove('hidden');
+                display.textContent = SUBTITLES_SAMPLE[lang][0];
+            }
+        }
+
+        function changeQuality(quality) {
+            document.getElementById('active-quality-pill').textContent = quality;
+            if (quality === '480p Data Saver') {
+                showToast('Mode Économie Data (480p) activé pour réduire la consommation mobile.', 'gold');
+            }
+        }
+
+        function updatePlayerFavButton() {
+            const btn = document.getElementById('player-fav-btn');
+            const isFav = myList.includes(currentSeries.id);
+            btn.innerHTML = isFav
+                ? `<i class="fa-solid fa-check text-emeraldacc"></i><span>Dans Ma Liste</span>`
+                : `<i class="fa-solid fa-plus text-gold-400"></i><span>Ma Liste</span>`;
+        }
+
+        // 9. COMMENTAIRES & RÉACTIONS EN DIRECT
+        function sendQuickReaction(emoji) {
+            const map = { '🔥': 'fire', '👏': 'clap', '❤️': 'heart', '😮': 'wow' };
+            const key = map[emoji];
+            if (!key) return;
+            reactionsCount[key] += 1;
+            document.getElementById(`rx-${key}`).textContent = reactionsCount[key];
+            showToast(`Réaction ${emoji} envoyée !`, 'gold');
+        }
+
+        function renderComments() {
+            const list = document.getElementById('comments-list');
+            document.getElementById('comment-count').textContent = commentsData.length;
+            if (commentsData.length === 0) {
+                list.innerHTML = `<div class="text-center text-zinc-500 py-6">Aucun commentaire pour le moment.</div>`;
+                return;
+            }
+            list.innerHTML = commentsData.map(c => `
+                <div class="bg-cardbg border border-zinc-800/80 rounded-xl p-2.5 space-y-1">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gold-400 text-[11px]">${c.author}</span>
+                        <span class="text-[10px] text-zinc-500">${c.time}</span>
+                    </div>
+                    <p class="text-zinc-300 leading-snug">${c.text}</p>
+                </div>
+            `).join('');
+        }
+
+        function addComment(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-comment-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const authorName = currentUser ? `${currentUser.name}` : 'Spectateur SUNUDRAMA';
+            commentsData.unshift({ author: authorName, text, time: 'À l’instant' });
+            localStorage.setItem('sunudrama_comments', JSON.stringify(commentsData));
+            input.value = '';
+            renderComments();
+            showToast('Commentaire publié !', 'gold');
+        }
+
+        // 10. MODALE CONNEXION, OFFRES & PAIEMENT WAVE / ORANGE MONEY
+        function openPlansModal() {
+            document.getElementById('abonnement').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openAuthModal() {
+            const content = document.getElementById('auth-modal-content');
+            if (currentUser) {
+                content.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-gold-500 to-emeraldacc mx-auto flex items-center justify-center text-2xl font-bold text-black">
+                            ${currentUser.name.charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">${currentUser.name}</h3>
+                            <p class="text-xs text-emeraldacc font-semibold mt-1">${currentUser.plan || 'Pass Ciné (2 000 FCFA)'}</p>
+                        </div>
+                        <div class="bg-obsidian rounded-2xl p-4 text-xs text-zinc-300 text-left space-y-2 border border-zinc-800">
+                            <div class="flex justify-between"><span>Ma Liste :</span><span class="font-bold text-white">${myList.length} titre(s)</span></div>
+                            <div class="flex justify-between"><span>Moyen de paiement :</span><span class="font-bold text-gold-400">${currentUser.method || 'Wave'}</span></div>
+                        </div>
+                        <button onclick="logoutUser()" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-crimson-600 text-white text-sm font-semibold transition-colors">
+                            Se déconnecter
+                        </button>
+                    </div>
+                `;
+            } else {
+                content.innerHTML = `
+                    <div class="space-y-5">
+                        <div class="text-center">
+                            <h3 class="font-serif text-2xl font-bold text-white">Connexion SUNUDRAMA</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Retrouvez votre liste et vos épisodes sur tous vos appareils</p>
+                        </div>
+                        <form onsubmit="loginUser(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Prénom ou Nom</label>
+                                <input type="text" id="auth-name" required placeholder="Ex: Aminata Ndiaye" class="w-full bg-obsidian border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Numéro Mobile (Wave / Orange Money)</label>
+                                <input type="tel" required placeholder="+221 77 000 00 00" class="w-full bg-obsidian border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 text-black font-bold text-sm shadow-lg">
+                                Continuer
+                            </button>
+                        </form>
+                    </div>
+                `;
+            }
+            document.getElementById('auth-modal').classList.remove('hidden');
+        }
+
+        function selectPlan(planName, price) {
+            const content = document.getElementById('auth-modal-content');
+            content.innerHTML = `
+                <div class="space-y-5">
+                    <div>
+                        <span class="px-2.5 py-1 rounded bg-emeraldacc/15 text-emeraldacc text-xs font-bold">Paiement Mobile Sénégal</span>
+                        <h3 class="text-xl font-bold text-white mt-2">${planName}</h3>
+                        <p class="text-2xl font-extrabold text-gold-400 mt-1">${price} <span class="text-xs text-zinc-400 font-normal">/ mois</span></p>
+                    </div>
+                    <form onsubmit="confirmSubscription(event, '${planName}')" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 mb-2">Choisissez votre opérateur</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="paymethod" value="Wave" checked class="peer hidden">
+                                    <div class="p-3 rounded-xl border border-zinc-700 peer-checked:border-sky-400 peer-checked:bg-sky-500/15 text-center text-xs font-bold text-sky-400 flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-wallet"></i> Wave Sénégal
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="paymethod" value="Orange Money" class="peer hidden">
+                                    <div class="p-3 rounded-xl border border-zinc-700 peer-checked:border-orange-400 peer-checked:bg-orange-500/15 text-center text-xs font-bold text-orange-400 flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-mobile-screen-button"></i> Orange Money
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Numéro de téléphone à débiter</label>
+                            <input type="tel" id="pay-phone" required placeholder="77 123 45 67" class="w-full bg-obsidian border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 text-black font-bold text-sm shadow-lg">
+                            Valider l’abonnement (${price})
+                        </button>
+                    </form>
+                </div>
+            `;
+            document.getElementById('auth-modal').classList.remove('hidden');
+        }
+
+        function confirmSubscription(e, planName) {
+            e.preventDefault();
+            const chosenMethod = document.querySelector('input[name="paymethod"]:checked')?.value || 'Wave';
+            if (!currentUser) {
+                currentUser = { name: 'Abonné SUNUDRAMA', plan: planName, method: chosenMethod };
+            } else {
+                currentUser.plan = planName;
+                currentUser.method = chosenMethod;
+            }
+            localStorage.setItem('sunudrama_user', JSON.stringify(currentUser));
+            updateUserUI();
+            closeAuthModal();
+            showToast(`${planName} activé via ${chosenMethod} ! Bon visionnage.`, 'gold');
+        }
+
+        function loginUser(e) {
+            e.preventDefault();
+            const name = document.getElementById('auth-name').value.trim();
+            currentUser = { name, plan: 'Pass Ciné (2 000 FCFA)', method: 'Wave' };
+            localStorage.setItem('sunudrama_user', JSON.stringify(currentUser));
+            updateUserUI();
+            closeAuthModal();
+            showToast(`Jàmm rekk, ${name} ! Bienvenue sur SUNUDRAMA.`, 'gold');
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            localStorage.removeItem('sunudrama_user');
+            updateUserUI();
+            closeAuthModal();
+            showToast('Déconnexion effectuée.', 'neutral');
+        }
+
+        function updateUserUI() {
+            const btnText = document.getElementById('profile-btn-text');
+            btnText.textContent = currentUser ? currentUser.name.split(' ')[0] : 'Connexion';
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        
+  
+        // 11. SYSTÈME DE NOTIFICATIONS TOAST
+        function showToast(message, type = 'gold') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderColor = type === 'gold' ? 'border-gold-500/60' : 'border-zinc-700';
+            const iconColor = type === 'gold' ? 'text-gold-400' : 'text-zinc-300';
+
+            toast.className = `pointer-events-auto bg-cardbg/95 backdrop-blur-md border ${borderColor} text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <i class="fa-solid fa-circle-check ${iconColor} text-base"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
